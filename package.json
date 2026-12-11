@@ -128,7 +128,7 @@
     "local-first",
     "ai-verse"
   ],
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/aiverse-filmmakers/AI-Verse-Data.git"
