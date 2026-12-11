@@ -37,10 +37,10 @@ jobs:
       - name: Clone pinned public release components
         shell: bash
         env:
-          OS_SHA: 89fb9043ec58c05931d477ef3e154df428a06c22
-          BRAIN_SHA: bef8261ad35d126d29aeff5d496f46904125b7b6
-          MEMORY_SHA: f5b417f9e7ce1b3f05bc80d10a483d10f6ad10ee
-          SKILLS_SHA: 3ab838e6e64561bbb7cea8f85d0ebc75b9e84337
+          OS_SHA: ef8c17c817b51e81be10d6b7d8c506a77821c0f1
+          BRAIN_SHA: 90dd325b1d722fdb94aa0abd8744e976aaef38f1
+          MEMORY_SHA: 1cafa3df05b427c3cce83ef43551762e326120b1
+          SKILLS_SHA: 92ae1b48fdbd6b9a2599a2457e1966193a99197c
         run: |
           set -euo pipefail
           git clone https://github.com/aiverse-filmmakers/AI-Verse-OS.git "$RUNNER_TEMP/AI-Verse-OS"
@@ -126,9 +126,13 @@ jobs:
           }
           install_memory() {
             python "$MEMORY/scripts/install.py" --target "$OS_ROOT" --source-dir "$MEMORY"
+            # Memory 0.3.1 only accepts writes after setup, the same as the OS four part test.
+            python "$OS_ROOT/scripts/ai-verse-memory/component.py" --target "$OS_ROOT" --source-dir "$MEMORY" --json setup > /dev/null
           }
           install_skills() {
             python "$SKILLS/installer/aiverse_skills.py"               --root "$SKILLS_ROOT" --cache "$SKILLS_CACHE" install --profile creator
+            # Skills 1.4.1 reports setup required until setup runs.
+            python "$SKILLS/installer/aiverse_skills.py" --root "$SKILLS_ROOT" --cache "$SKILLS_CACHE" setup --json > /dev/null
           }
           install_data() {
             node "$DATA_ROOT/dist/src/cli.js" install --root "$OS_ROOT"
