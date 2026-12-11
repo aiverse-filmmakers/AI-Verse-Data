@@ -126,6 +126,8 @@ jobs:
           }
           install_memory() {
             python "$MEMORY/scripts/install.py" --target "$OS_ROOT" --source-dir "$MEMORY"
+            # Memory 0.3.1 only accepts writes after setup, the same as the OS four part test.
+            python "$OS_ROOT/scripts/ai-verse-memory/component.py" --target "$OS_ROOT" --source-dir "$MEMORY" --json setup > /dev/null
           }
           install_skills() {
             python "$SKILLS/installer/aiverse_skills.py"               --root "$SKILLS_ROOT" --cache "$SKILLS_CACHE" install --profile creator
