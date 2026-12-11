@@ -2,7 +2,7 @@
   "schema_version": "ai-verse.component-release/v1",
   "component_id": "ai-verse-data",
   "version": "0.1.0-alpha.1.dev0",
-  "revision": "e847c83ced75f4676af7594a74c0a3d087a00f25",
+  "revision": "723284b931159d0880aed60e67a9af2f87abf8f1",
   "release_status": "accepted",
   "package": {
     "repository": "aiverse-filmmakers/AI-Verse-Data",
@@ -57,18 +57,18 @@
       {
         "kind": "owner-native-ci",
         "status": "pass",
-        "revision": "e847c83ced75f4676af7594a74c0a3d087a00f25",
-        "run_id": "48845444910",
-        "url": "https://github.com/aiverse-filmmakers/AI-Verse-Data/actions/runs/48845444910"
+        "revision": "723284b931159d0880aed60e67a9af2f87abf8f1",
+        "run_id": "48875659280",
+        "url": "https://github.com/aiverse-filmmakers/AI-Verse-Data/actions/runs/48875659280"
       }
     ],
     "acceptance": [
       {
         "kind": "owner-local-native-workflow-acceptance",
         "status": "pass",
-        "revision": "e847c83ced75f4676af7594a74c0a3d087a00f25",
-        "run_id": "48846007971",
-        "url": "https://github.com/aiverse-filmmakers/AI-Verse-Data/actions/runs/48846007971"
+        "revision": "723284b931159d0880aed60e67a9af2f87abf8f1",
+        "run_id": "48876003101",
+        "url": "https://github.com/aiverse-filmmakers/AI-Verse-Data/actions/runs/48876003101"
       }
     ]
   },
