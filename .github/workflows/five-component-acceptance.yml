@@ -131,6 +131,8 @@ jobs:
           }
           install_skills() {
             python "$SKILLS/installer/aiverse_skills.py"               --root "$SKILLS_ROOT" --cache "$SKILLS_CACHE" install --profile creator
+            # Skills 1.4.1 reports setup required until setup runs.
+            python "$SKILLS/installer/aiverse_skills.py" --root "$SKILLS_ROOT" --cache "$SKILLS_CACHE" setup --json > /dev/null
           }
           install_data() {
             node "$DATA_ROOT/dist/src/cli.js" install --root "$OS_ROOT"
